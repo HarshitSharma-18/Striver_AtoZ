@@ -3,26 +3,24 @@ class Solution {
         int n = intervals.length;
         ArrayList<int[]> newIntervals = new ArrayList<>();
 
-        int i = 0;
-        while (i < n && intervals[i][0] < newInterval[0]) {
-            newIntervals.add(intervals[i]);
-            i++;
-        }
+        boolean insert = false;
 
-        newIntervals.add(newInterval);
-        
-        while (i < n) {
+        for(int i = 0 ; i < n ; i++){
+            if(!insert && intervals[i][0] >= newInterval[0]){
+                newIntervals.add(newInterval);
+                insert = true;
+            }
             newIntervals.add(intervals[i]);
-            i++;
         }
-        newIntervals.add(newInterval);
+        if(!insert){
+            newIntervals.add(newInterval);
+        }
 
         n = newIntervals.size();
-
         ArrayList<int[]> result = new ArrayList<>();
         result.add(newIntervals.get(0));
 
-        for(int j = 1; j< n ; j++){
+        for(int j = 1; j <  n; j++){
             int s1 = result.get(result.size()-1)[0];
             int s2 = newIntervals.get(j)[0];
             int e1 = result.get(result.size()-1)[1];
