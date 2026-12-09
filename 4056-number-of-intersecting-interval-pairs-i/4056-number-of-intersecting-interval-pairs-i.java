@@ -1,5 +1,6 @@
 class Solution {
     public int countIntersectingIntervals(int[][] intervals) {
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
         int n = intervals.length;
         int count = 0;
         
@@ -11,7 +12,7 @@ class Solution {
                 int start2 = intervals[j][0];
                 int end2 = intervals[j][1];
                 
-                if (start1 <= end2 && start2 <= end1) {
+                if (start2 <= end1) {
                     count++;
                 }
             }
